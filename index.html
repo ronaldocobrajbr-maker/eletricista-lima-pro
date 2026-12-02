@@ -42,47 +42,42 @@ const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'B
 const num=id=>{let v=document.getElementById(id).value.trim().replace(/\s/g,'');if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');return Number(v)||0};
 const $=id=>document.getElementById(id);
 let recognition=null,lastTotal=0;
-function normalize(t){return t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\\s+/g,' ').trim()}
 function matchDescription(auto=false){
- const d=normalize($('description').value);
+ const d=$('description').value.toLowerCase();
  const rules=[
-  {name:'Tomada (substituição)',price:60,keys:['tomada','tomadas']},
-  {name:'Interruptor (substituição)',price:65,keys:['interruptor','interruptores']},
-  {name:'Chuveiro elétrico',price:130,keys:['chuveiro','chuveiros','ducha eletrica']},
-  {name:'Ventilador de teto',price:180,keys:['ventilador','ventiladores']},
-  {name:'Disjuntor (substituição)',price:100,keys:['disjuntor','disjuntores']},
-  {name:'Plafon',price:80,keys:['plafon','plafons']},
-  {name:'Luminária',price:80,keys:['luminaria','luminarias']},
-  {name:'Lustre',price:300,keys:['lustre','lustres']},
-  {name:'Pendente',price:120,keys:['pendente','pendentes']},
-  {name:'Spot',price:60,keys:['spot','spots']},
-  {name:'Refletor',price:120,keys:['refletor','refletores']},
-  {name:'Torneira elétrica',price:120,keys:['torneira eletrica','torneiras eletricas']},
-  {name:'Sensor de presença',price:120,keys:['sensor de presenca','sensores de presenca']},
+  {name:'Tomada',price:60,keys:['tomada','tomadas']},
+  {name:'Interruptor',price:65,keys:['interruptor','interruptores']},
+  {name:'Chuveiro elétrico',price:130,keys:['chuveiro','ducha elétrica','ducha eletrica']},
+  {name:'Ventilador de teto',price:180,keys:['ventilador']},
+  {name:'Disjuntor',price:100,keys:['disjuntor']},
+  {name:'Plafon',price:80,keys:['plafon']},
+  {name:'Luminária',price:80,keys:['luminária','luminaria']},
+  {name:'Lustre',price:300,keys:['lustre']},
+  {name:'Pendente',price:120,keys:['pendente']},
+  {name:'Spot',price:60,keys:['spot']},
+  {name:'Refletor',price:120,keys:['refletor']},
+  {name:'Torneira elétrica',price:120,keys:['torneira elétrica','torneira eletrica']},
+  {name:'Sensor de presença',price:120,keys:['sensor de presença','sensor de presenca']},
   {name:'Novo ponto de tomada',price:120,keys:['novo ponto de tomada','criar ponto de tomada','fazer ponto de tomada']},
-  {name:'Novo ponto de iluminação',price:120,keys:['novo ponto de luz','novo ponto de iluminacao','criar ponto de luz']}
+  {name:'Novo ponto de iluminação',price:120,keys:['novo ponto de luz','novo ponto de iluminação','novo ponto de iluminacao']}
  ];
- const words={'um':1,'uma':1,'dois':2,'duas':2,'tres':3,'quatro':4,'cinco':5,'seis':6,'sete':7,'oito':8,'nove':9,'dez':10};
+ const words={'um':1,'uma':1,'dois':2,'duas':2,'três':3,'tres':3,'quatro':4,'cinco':5,'seis':6,'sete':7,'oito':8,'nove':9,'dez':10};
  let found=[];
- for(const r of rules){
+ rules.forEach(r=>{
   const key=r.keys.find(k=>d.includes(k));
-  if(!key)continue;
-  const pos=d.indexOf(key);
-  const before=d.slice(Math.max(0,pos-24),pos).trim();
-  let qty=1;
-  const digit=before.match(/(\\d+)\\s*$/);
-  const word=before.match(/(um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez)\\s*$/);
-  if(digit)qty=Math.max(1,Math.min(99,parseInt(digit[1],10)));
-  else if(word)qty=words[word[1]]||1;
+  if(!key)return;
+  const pos=d.indexOf(key),before=d.slice(Math.max(0,pos-25),pos).trim();
+  const digit=before.match(/(\\d+)\\s*$/),word=before.match(/(um|uma|dois|duas|três|tres|quatro|cinco|seis|sete|oito|nove|dez)\\s*$/);
+  const qty=digit?Math.max(1,Math.min(99,parseInt(digit[1],10))):(word?(words[word[1]]||1):1);
   found.push({name:r.name,qty,total:r.price*qty});
- }
+ });
  if(found.length){
   const total=found.reduce((sum,x)=>sum+x.total,0);
   $('labor').value=total.toFixed(2).replace('.',',');
-  $('matchStatus') && ($('matchStatus').textContent='Valores identificados: '+found.map(x=>x.qty+' '+x.name+' — '+money(x.total)).join('; ')+'. Mão de obra: '+money(total));
   calculate();
- }else if(!auto){
-  $('matchStatus') && ($('matchStatus').textContent='Não reconheci um serviço com preço automático. Preencha a mão de obra manualmente.');
+  $('voiceStatus').textContent='Preço encontrado: '+found.map(x=>x.qty+' '+x.name+' = '+money(x.total)).join('; ')+'. Total da mão de obra: '+money(total)+'.';
+ } else if(!auto) {
+  $('voiceStatus').textContent='Não encontrei preço automático para esse serviço. Preencha a mão de obra manualmente.';
  }
 }
 function generate(){let desc=$('description').value.trim()||'Não informado';let total=calculate(false);return 'ELETRICISTA LIMA\nORÇAMENTO DE SERVIÇOS ELÉTRICOS\n\nCliente: '+($('client').value.trim()||'Não informado')+'\nWhatsApp: '+($('phone').value.trim()||'Não informado')+'\nEndereço: '+($('address').value.trim()||'Não informado')+'\n\nSERVIÇOS:\n'+desc+'\n\nMão de obra: '+money(num('labor'))+'\nMateriais: '+money(num('materials'))+'\nOutros custos: '+money(num('extras'))+'\nTOTAL: '+money(total)+'\nValidade: '+$('validity').value+'\n\nELETRICISTA LIMA\nSegurança e Qualidade em Instalações Elétricas.\nWhatsApp: (11) 99307-4547\n\nProposta sujeita à conferência técnica e aprovação.'}
@@ -93,7 +88,7 @@ $('print').onclick=()=>{calculate();let w=window.open('','_blank');if(!w){alert(
 $('whatsapp').onclick=()=>{if(!$('phone').value.trim()){alert('Informe o WhatsApp do cliente.');return}calculate();let phone=$('phone').value.replace(/\D/g,'');if(phone.length===11)phone='55'+phone;window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(generate()),'_blank')};
 $('copy').onclick=()=>{calculate();if(navigator.clipboard?.writeText)navigator.clipboard.writeText(generate()).then(()=>alert('Resumo copiado!')).catch(()=>alert('Não foi possível copiar automaticamente. Selecione o texto da prévia.'));else{$('preview').select();document.execCommand('copy');alert('Resumo copiado!')}};
 $('reset').onclick=()=>{if(!confirm('Limpar os campos para iniciar outro orçamento?'))return;['client','phone','address','description'].forEach(id=>$(id).value='');['labor','materials','extras'].forEach(id=>$(id).value='0,00');$('preview').value='';$('validity').value='7 dias';calculate(false)};
-$('clearDesc').onclick=()=>{$('description').value='';$('labor').value='0,00';$('matchStatus').textContent='Descrição limpa. Fale ou digite os serviços.';calculate();$('description').focus()};$('description').addEventListener('input',()=>matchDescription(true));
+$('clearDesc').onclick=()=>{$('description').value='';$('labor').value='0,00';$('voiceStatus').textContent='Descrição limpa.';calculate();$('description').focus()};$('description').addEventListener('input',()=>matchDescription(true));
 $('mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('voiceStatus').textContent='Este navegador não oferece reconhecimento de voz. Digite a descrição ou abra a página no Chrome.';return}try{if(recognition)recognition.stop();recognition=new SR();recognition.lang='pt-BR';recognition.continuous=true;recognition.interimResults=true;recognition.onstart=()=>$('voiceStatus').textContent='Ouvindo... fale a descrição do serviço.';recognition.onresult=e=>{let final='';for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)final+=e.results[i][0].transcript+' ';if(final.trim()){$('description').value+=($('description').value.trim()?' ':'')+final.trim();matchDescription(true)}};recognition.onerror=e=>$('voiceStatus').textContent='Falha no microfone: '+e.error+'. Verifique a permissão do navegador.';recognition.onend=()=>$('voiceStatus').textContent='Reconhecimento encerrado.';recognition.start()}catch(e){$('voiceStatus').textContent='Não foi possível iniciar o microfone. Tente novamente.'}};
 $('stopMic').onclick=()=>{if(recognition)recognition.stop();$('voiceStatus').textContent='Microfone parado.'};
 renderHistory();calculate(false);
