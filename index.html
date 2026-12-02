@@ -67,7 +67,7 @@ function matchDescription(auto=false){
   const key=r.keys.find(k=>d.includes(k));
   if(!key)return;
   const pos=d.indexOf(key),before=d.slice(Math.max(0,pos-25),pos).trim();
-  const digit=before.match(/(\\d+)\\s*$/),word=before.match(/(um|uma|dois|duas|três|tres|quatro|cinco|seis|sete|oito|nove|dez)\\s*$/);
+  const digit=before.match(/(\d+)\s*$/),word=before.match(/(um|uma|dois|duas|três|tres|quatro|cinco|seis|sete|oito|nove|dez)\s*$/);
   const qty=digit?Math.max(1,Math.min(99,parseInt(digit[1],10))):(word?(words[word[1]]||1):1);
   found.push({name:r.name,qty,total:r.price*qty});
  });
