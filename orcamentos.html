@@ -8,9 +8,6 @@
 *{box-sizing:border-box}body{margin:0;background:#edf2f7;font-family:Arial,Helvetica,sans-serif;color:#172536}
 header{background:linear-gradient(115deg,#092b57,#1556a7);color:#fff;padding:22px;border-bottom:6px solid var(--y)}
 header h1{margin:0;font-size:30px;letter-spacing:.5px}header p{margin:8px 0 0;font-size:16px}
-.topnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.topnav a{display:inline-block;padding:9px 16px;border-radius:8px;background:#f4c542;color:#092b57;text-decoration:none;font-weight:bold;font-size:13px}
-.topnav a:hover{filter:brightness(.96)}
 main{max-width:900px;margin:18px auto;padding:12px}.card{background:white;padding:16px;border-radius:12px;margin-bottom:14px}
 h2{color:var(--b)}label{display:block;font-weight:bold;font-size:13px;margin:9px 0 4px}
 input,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
@@ -35,14 +32,7 @@ input,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8p
 .links a{text-align:center;padding:14px 12px;color:white;text-decoration:none;font-weight:bold;border-radius:12px;display:block}
 .accept{background:var(--g)}.reject{background:var(--r)}.site{background:#e7f1fb;color:var(--b)!important;border:2px solid #3674b7}.catalog{background:#173b60}.warranty{background:var(--b);border:3px solid var(--y);grid-column:1/-1;max-width:420px;margin:auto}
 .smallnote{font-size:11px;color:#667788;line-height:1.5}
-.terms-page{margin-top:24px;padding:22px;border:1px solid #d5dfeb;border-top:7px solid var(--y);border-radius:8px;background:#fff;color:#172536}
-.terms-page h2{margin:0 0 6px;color:var(--b);font-size:23px}
-.terms-page .terms-subtitle{margin:0 0 18px;color:#64748b;font-size:13px}
-.terms-page h3{margin:16px 0 5px;color:var(--b);font-size:14px}
-.terms-page p{margin:5px 0;font-size:12px;line-height:1.55}
-.terms-page .terms-footer{margin-top:22px;padding-top:10px;border-top:1px solid #d5dfeb;text-align:center;font-size:11px;color:#526477}
-@media print{.topnav{display:none!important}.terms-page{break-before:page;page-break-before:always;border:0;border-top:7px solid var(--y);border-radius:0;padding:8px 0 0;margin:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service{grid-template-columns:1.4fr .6fr .8fr auto}.links{grid-template-columns:repeat(2,minmax(0,1fr))}.banner .right{display:none}.banner .brandname{font-size:22px}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.service{grid-template-columns:1.4fr .6fr .8fr auto}.links{grid-template-columns:1fr}.banner .right{display:none}.banner .brandname{font-size:22px}}
 @media print{
  @page{size:A4;margin:9mm}
  body{background:white}header,.editor,.hide{display:none!important}main{margin:0;padding:0;max-width:none}.card{padding:0;margin:0;border-radius:0}
@@ -54,10 +44,9 @@ input,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8p
 </style>
 </head>
 <body>
-<header><h1>ELETRICISTA LIMA</h1><p>Segurança e Qualidade em Instalações Elétricas.</p>
-<nav class="topnav" aria-label="Menu principal"><a href="#montar">ORÇAMENTO</a><a href="#termos">TERMOS</a></nav></header>
+<header><h1>ELETRICISTA LIMA</h1><p>Segurança e Qualidade em Instalações Elétricas.</p></header>
 <main>
-<section class="card editor" id="montar"><h2>Montar orçamento</h2>
+<section class="card editor"><h2>Montar orçamento</h2>
 <div class="grid"><div><label>Cliente</label><input id="cliente" placeholder="Nome"></div><div><label>WhatsApp do cliente</label><input id="telefone" placeholder="Telefone"></div></div>
 <label>Endereço</label><input id="endereco">
 <div class="grid"><div><label>Número do orçamento</label><input id="numero" value="EL-015/2026"></div><div><label>Validade</label><input id="validade" value="7 dias"></div></div>
@@ -79,27 +68,6 @@ input,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8p
 <a class="catalog" href="https://drive.google.com/file/d/1L6EbSprJ8P6B_KaU5dBgCmGhWV_MFxKy/view?usp=drivesdk">TOQUE AQUI PARA CONHECER NOSSO CATÁLOGO DE SERVIÇOS</a>
 <a class="warranty" href="https://drive.google.com/file/d/1c6QoNXY_jDEjSiXGJduJ1XclaO5VY0BB/view?usp=drivesdk">VER TERMO DE GARANTIA</a></div>
 <p class="smallnote">Os botões acima abrem os links correspondentes. Ao tocar em ACEITAR ou RECUSAR, será aberta uma mensagem no WhatsApp da ELETRICISTA LIMA. O envio será realizado após confirmar e enviar a mensagem.</p></div>
-<section class="terms-page" id="termos">
-<h2>TERMOS E CONDIÇÕES DO SERVIÇO</h2>
-<p class="terms-subtitle">ELETRICISTA LIMA — Segurança e Qualidade em Instalações Elétricas.</p>
-<h3>1. OBJETO DO ORÇAMENTO</h3>
-<p>Este orçamento contempla exclusivamente os serviços descritos na página anterior, nas quantidades e valores apresentados. Qualquer atividade que não esteja descrita deverá ser previamente avaliada e aprovada pelo cliente.</p>
-<h3>2. MÃO DE OBRA E MATERIAIS</h3>
-<p>Os valores apresentados referem-se à mão de obra. Materiais, peças, equipamentos e infraestrutura não estão inclusos, salvo quando houver indicação expressa no próprio orçamento.</p>
-<h3>3. SERVIÇOS ADICIONAIS E ALTERAÇÕES</h3>
-<p>Serviços adicionais, mudanças no escopo, adaptações ou necessidades identificadas durante a execução poderão exigir novo orçamento. Nenhum serviço adicional será realizado sem alinhamento prévio com o cliente.</p>
-<h3>4. CONDIÇÕES DO LOCAL</h3>
-<p>O orçamento considera as informações disponíveis no momento de sua elaboração. Se as condições reais do local forem diferentes das informadas ou se forem identificadas situações não aparentes, o serviço poderá ser reavaliado antes da continuidade.</p>
-<h3>5. PRAZO E AGENDAMENTO</h3>
-<p>A execução será combinada entre a ELETRICISTA LIMA e o cliente, considerando a disponibilidade de agenda, o acesso ao local e as condições necessárias para a realização segura do serviço.</p>
-<h3>6. PAGAMENTO</h3>
-<p>A forma e o momento do pagamento deverão ser combinados previamente entre as partes e confirmados antes do início da execução.</p>
-<h3>7. GARANTIA</h3>
-<p>A garantia é referente ao serviço efetivamente executado pela ELETRICISTA LIMA e seguirá as condições informadas no termo de garantia aplicável. Não abrange defeitos de materiais fornecidos por terceiros, mau uso, intervenções de terceiros, alterações posteriores ou problemas externos ao serviço realizado.</p>
-<h3>8. ACEITAÇÃO</h3>
-<p>Ao confirmar o orçamento, o cliente declara estar de acordo com os serviços, valores, condições e observações apresentados. A confirmação poderá ser realizada pelo botão de aceite no WhatsApp.</p>
-<div class="terms-footer"><strong>ELETRICISTA LIMA</strong><br>Segurança e Qualidade em Instalações Elétricas.<br>WhatsApp: (11) 99307-4547</div>
-</section>
 </div></section><p class="hide" style="text-align:center;color:#667788">Versão 7 — serviços por digitação e preço automático</p></main>
 <script>
 const wa='5511993074547';
