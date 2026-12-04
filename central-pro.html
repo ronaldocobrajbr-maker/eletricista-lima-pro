@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1f36">
+<title>Central PRO | ELETRICISTA LIMA</title>
+<style>
+:root{--navy:#0b1f36;--navy2:#123657;--yellow:#f4c542;--white:#f8fafc;--muted:#b9c9d8;--tile:#163e60}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(145deg,#081827,#102f4c);font-family:Arial,Helvetica,sans-serif;color:var(--white);display:flex;align-items:center;justify-content:center;padding:22px}
+main{width:min(100%,900px);background:var(--navy);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:clamp(24px,5vw,48px);box-shadow:0 24px 70px rgba(0,0,0,.28)}
+header{text-align:center;margin-bottom:30px}
+.brand{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:var(--yellow);color:var(--navy);font-size:30px;font-weight:900;margin-bottom:14px}
+h1{font-size:clamp(25px,5vw,38px);letter-spacing:.5px;margin:0;color:var(--yellow)}
+.subtitle{margin:10px 0 0;color:var(--muted);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+a.tile{min-height:142px;background:var(--tile);border:1px solid rgba(255,255,255,.12);border-radius:17px;padding:22px;text-decoration:none;color:var(--white);display:flex;flex-direction:column;justify-content:space-between;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+a.tile:hover{transform:translateY(-3px);border-color:var(--yellow);background:#1b496f}
+.symbol{font-size:28px;line-height:1;margin-bottom:18px}
+.tile strong{font-size:19px}
+.tile small{color:var(--muted);font-size:13px;margin-top:6px}
+footer{margin-top:26px;text-align:center;background:var(--yellow);color:var(--navy);font-weight:900;letter-spacing:1.2px;border-radius:12px;padding:15px 12px;font-size:14px}
+@media(max-width:560px){body{padding:12px;align-items:flex-start}main{padding:25px 18px;margin:12px 0}.grid{gap:11px}a.tile{min-height:132px;padding:16px}.tile strong{font-size:16px}.tile small{font-size:12px}.symbol{font-size:25px}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}a.tile{min-height:115px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand" aria-hidden="true">EL</div>
+<h1>ELETRICISTA LIMA — CENTRAL PRO</h1>
+<p class="subtitle">Sua central de ferramentas profissionais</p>
+</header>
+<section class="grid" aria-label="Ferramentas profissionais">
+<a class="tile" href="orcamentos.html"><span class="symbol" aria-hidden="true">▤</span><strong>Orçamentos</strong><small>Elabore e apresente propostas</small></a>
+<a class="tile" href="https://ronaldocobrajbr-maker.github.io/eletricista-lima-pro/"><span class="symbol" aria-hidden="true">▣</span><strong>Orçamento PRO</strong><small>Acesse a ferramenta profissional</small></a>
+<a class="tile" href="checklist.html"><span class="symbol" aria-hidden="true">☑</span><strong>Checklist</strong><small>Inspeção elétrica organizada</small></a>
+<a class="tile" href="https://ronaldocobrajbr-maker.github.io/eletricista-lima-pro/relatorio-tecnico.html?v=2"><span class="symbol" aria-hidden="true">▥</span><strong>Relatório Técnico</strong><small>Registre e apresente relatórios</small></a>
+</section>
+<footer>TUDO EM UM ÚNICO LUGAR</footer>
+</main>
+</body>
+</html>
