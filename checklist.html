@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELETRICISTA LIMA — Inspeção Elétrica</title>
+<style>
+:root{--blue:#103b67;--yellow:#f5c542;--green:#23844b;--red:#c43d3d}
+*{box-sizing:border-box}body{margin:0;background:#f2f4f7;color:#182433;font-family:Arial,Helvetica,sans-serif}
+.wrap{max-width:950px;margin:20px auto;padding:16px}
+header{background:var(--blue);color:white;border-radius:15px;padding:22px;display:flex;align-items:center;gap:18px;border-bottom:6px solid var(--yellow)}
+.logo{font-size:42px}header h1{margin:0;font-size:25px}header p{margin:7px 0 0;font-size:14px}
+.card{background:white;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 2px 9px #0000000b}
+h2{margin:0 0 14px;color:var(--blue);font-size:19px;border-bottom:2px solid #edf0f4;padding-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}label{font-size:13px;font-weight:bold;color:#39495a;display:block;margin-bottom:5px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ccd4de;border-radius:8px;font-size:15px;background:#fff}
+textarea{min-height:80px;resize:vertical}.full{grid-column:1/-1}
+.item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #eee}.item input{width:auto;margin-top:3px;transform:scale(1.2)}.item label{font-weight:normal;margin:0;flex:1}
+.status{min-width:130px}.status select{padding:7px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+button{border:0;border-radius:9px;padding:12px 16px;font-weight:bold;font-size:15px;cursor:pointer}
+.primary{background:var(--blue);color:white}.secondary{background:var(--yellow);color:#172334}.clear{background:#e5e9ef;color:#233}
+small{color:#657486}.warning{background:#fff7dd;border-left:4px solid var(--yellow);padding:12px;border-radius:8px;font-size:14px}
+.photo-preview{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.photo-preview img{width:140px;height:120px;object-fit:cover;border-radius:8px;border:1px solid #ddd}.photo-item{display:flex;flex-direction:column;gap:4px;max-width:180px}.photo-caption{font-size:12px;color:#526273;word-break:break-word}
+footer{text-align:center;color:#657486;font-size:12px;padding:16px}
+@media(max-width:600px){.wrap{padding:8px}.grid{grid-template-columns:1fr}header{padding:17px}header h1{font-size:21px}}
+@media print{body{background:white}.wrap{max-width:none;margin:0;padding:0}header,.card{box-shadow:none;border-radius:0;margin:0 0 10px}.actions,.clear,.primary,.secondary,input[type=file]{display:none!important}.photo-preview{display:flex!important}.photo-preview img{width:220px;height:165px;object-fit:contain;border:1px solid #aaa;border-radius:4px}.photo-item{break-inside:avoid;max-width:220px}.photo-caption{display:block!important}input,textarea,select{border:0;border-bottom:1px solid #aaa;padding:4px}.card{break-inside:avoid}header{print-color-adjust:exact;-webkit-print-color-adjust:exact}.item{padding:6px 0}h2{print-color-adjust:exact}}
+
+.action-page{page-break-before:always;break-before:page;text-align:center;padding:30px 20px}.client-buttons{display:flex;flex-direction:row;flex-wrap:wrap;gap:14px;max-width:720px;margin:24px auto;justify-content:center}.client-buttons a{display:flex;align-items:center;justify-content:center;text-align:center;flex:1 1 calc(50% - 14px);min-width:220px;text-decoration:none;color:white;padding:16px;border-radius:10px;font-weight:bold;font-size:16px}.client-buttons .accept{background:#23844b}.client-buttons .reject{background:#c43d3d}.client-buttons .other{background:#103b67}.action-footer{margin-top:25px;font-size:12px;color:#526477}@media print{.action-page{page-break-before:always;break-before:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.client-buttons a{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+@media screen and (max-width:520px){.client-buttons a{flex-basis:100%;min-width:0}}
+</style></head>
+<body><div class="wrap">
+<header><div class="logo">⚡</div><div><h1>ELETRICISTA LIMA</h1><p>SEGURANÇA E QUALIDADE EM INSTALAÇÕES ELÉTRICAS<br><b>CHECKLIST DE INSPEÇÃO ELÉTRICA</b></p></div></header>
+<div class="warning"><b>Importante:</b> este checklist registra uma inspeção visual e observações do profissional. Não substitui ensaios, medições, análise completa da instalação ou laudo técnico quando necessários. Inspecione somente em condições seguras.</div>
+<section class="card"><h2>1. Dados do atendimento</h2><div class="grid">
+<div><label>Cliente</label><input id="client"></div><div><label>Telefone</label><input id="phone"></div>
+<div class="full"><label>Endereço</label><input id="address"></div><div><label>Data</label><input id="date" type="date"></div><div><label>Responsável pela inspeção</label><input id="inspector" value="ELETRICISTA LIMA"></div>
+</div></section>
+<script>
+const sections=[
+["2. Quadro elétrico",["Condição aparente do quadro e tampa","Identificação dos circuitos","Disjuntores aparentam estar corretamente dimensionados (avaliação visual)","Sinais aparentes de aquecimento, odor, escurecimento ou danos","Organização aparente dos condutores","Proteção diferencial (DR) presente quando aplicável","Proteção contra surtos (DPS) presente quando aplicável"]],
+["3. Condutores e infraestrutura",["Cabos e condutores sem danos visíveis","Eletrodutos, canaletas e conduítes sem danos aparentes","Emendas e conexões acessíveis com aspecto adequado","Ausência de fios expostos ou partes energizadas acessíveis","Fixação aparente e integridade da infraestrutura"]],
+["4. Tomadas e interruptores",["Tomadas e interruptores firmes e sem danos aparentes","Espelhos e caixas em bom estado","Sem sinais visíveis de aquecimento ou carbonização","Tomadas de uso específico avaliadas visualmente"]],
+["5. Aterramento e proteção",["Condição visual dos pontos de aterramento acessíveis","Condutor de proteção (PE) presente nos pontos verificados quando aplicável","Equipotencialização observada quando acessível e aplicável","Observação: continuidade e eficácia do aterramento requerem ensaios apropriados"]],
+["6. Iluminação e equipamentos",["Luminárias e suportes em condições aparentes adequadas","Equipamentos sem danos visíveis nos cabos ou conexões acessíveis","Instalações em áreas úmidas avaliadas quanto à proteção aplicável"]],
+["7. Segurança e condições gerais",["Sem partes elétricas expostas em áreas acessíveis","Sem improvisos aparentes, adaptadores ou sobrecarga visível","Condição geral da instalação observada","Necessidade de intervenção imediata identificada"]]
+];
+</script>
+<div id="checksections"></div>
+<section class="card"><h2>8. Resultado geral da inspeção</h2><div class="grid"><div><label>Resultado</label><select id="result"><option>Inspeção realizada — registrar observações</option><option>Sem irregularidades visíveis nos pontos verificados</option><option>Irregularidades identificadas — recomendações abaixo</option><option>Requer avaliação/ensaios adicionais</option><option>Risco aparente — orientar restrição de uso e medidas imediatas</option></select></div><div><label>Prioridade recomendada</label><select id="priority"><option>Rotina</option><option>Prioritária</option><option>Urgente — avaliar medidas de segurança</option></select></div><div class="full"><label>Irregularidades / observações</label><textarea id="observations" placeholder="Descreva os pontos encontrados, localização e condições observadas."></textarea></div><div class="full"><label>Recomendações ao cliente</label><textarea id="recommendations" placeholder="Descreva ações recomendadas, reparos ou ensaios necessários."></textarea></div><div class="full"><label>Serviços realizados durante a visita (se houver)</label><textarea id="performed"></textarea></div></div></section>
+<section class="card"><h2>9. Registro fotográfico</h2><label>Selecionar fotos para incluir no relatório PDF</label><input type="file" id="photos" accept="image/*" multiple><div class="photo-preview" id="preview"></div><small>As imagens selecionadas serão incluídas no relatório quando você salvar ou imprimir em PDF.</small></section>
+<section class="card"><h2>10. Ciência do cliente</h2><textarea id="clientnote" placeholder="Opcional: registrar orientações, limitações da inspeção ou ciência do cliente."></textarea><p><small>Este registro descreve as condições observadas nos pontos acessíveis durante a visita e não representa certificação da instalação como um todo.</small></p></section>
+
+<section class="card action-page" id="client-actions"><h2>Próximos passos — ELETRICISTA LIMA</h2><p>Após a inspeção, caso deseje prosseguir com os serviços recomendados, entre em contato conosco.</p><div class="client-buttons"><a class="accept" href="https://wa.me/5511993074547?text=Ol%C3%A1%2C%20recebi%20o%20relat%C3%B3rio%20de%20inspe%C3%A7%C3%A3o%20el%C3%A9trica%20e%20quero%20prosseguir%20com%20as%20recomenda%C3%A7%C3%B5es." target="_blank">ACEITAR / SOLICITAR SERVIÇO</a><a class="reject" href="https://wa.me/5511993074547?text=Ol%C3%A1%2C%20recebi%20o%20relat%C3%B3rio%20de%20inspe%C3%A7%C3%A3o%20el%C3%A9trica%2C%20mas%20n%C3%A3o%20quero%20prosseguir%20no%20momento." target="_blank">RECUSAR / NÃO PROSSEGUIR</a><a class="other" href="https://sites.google.com/view/eletricistalima/in%C3%ADcio" target="_blank">VISITAR SITE</a><a class="other" href="https://drive.google.com/file/d/1L6EbSprJ8P6B_KaU5dBgCmGhWV_MFxKy/view?usp=drivesdk" target="_blank">VER CATÁLOGO</a><a class="other" href="https://drive.google.com/file/d/1c6QoNXY_jDEjSiXGJduJ1XclaO5VY0BB/view?usp=drivesdk" target="_blank">TERMO DE GARANTIA</a></div><p class="action-footer">ELETRICISTA LIMA • Segurança e Qualidade em Instalações Elétricas</p></section>
+
+<div class="actions"><button class="primary" onclick="window.print()">🖨️ Gerar / salvar relatório em PDF</button><button class="secondary" onclick="save()">💾 Salvar rascunho neste dispositivo</button><button class="clear" onclick="load()">📂 Recuperar rascunho</button><button class="clear" onclick="resetAll()">Limpar formulário</button></div>
+<footer>ELETRICISTA LIMA • Segurança e Qualidade em Instalações Elétricas</footer></div>
+<script>
+const root=document.getElementById("checksections");
+sections.forEach((sec,i)=>{let card=document.createElement("section");card.className="card";card.innerHTML="<h2>"+sec[0]+"</h2>"+sec[1].map((t,j)=>`<div class="item"><input type="checkbox" id="c${i}_${j}"><label for="c${i}_${j}">${t}</label><div class="status"><select id="s${i}_${j}"><option value="Não avaliado">Não avaliado</option><option value="Adequado">Adequado</option><option value="Irregularidade">Irregularidade</option><option value="Não se aplica">Não se aplica</option></select></div></div>`).join("");root.appendChild(card)});
+document.getElementById("date").value=new Date().toISOString().slice(0,10);
+document.getElementById("photos").addEventListener("change",e=>{let p=document.getElementById("preview");p.innerHTML="";[...e.target.files].forEach(f=>{let img=document.createElement("img");img.src=URL.createObjectURL(f);p.appendChild(img)})});
+function save(){let data={};document.querySelectorAll("input:not([type=file]),textarea,select").forEach(x=>data[x.id]=x.type==="checkbox"?x.checked:x.value);localStorage.setItem("el_inspecao",JSON.stringify(data));alert("Rascunho salvo neste dispositivo.");}
+function load(){let data=JSON.parse(localStorage.getItem("el_inspecao")||"{}");Object.keys(data).forEach(id=>{let x=document.getElementById(id);if(x)x.type==="checkbox"?x.checked=data[id]:x.value=data[id]});alert("Rascunho recuperado.");}
+function resetAll(){if(confirm("Limpar todos os campos?")){document.querySelectorAll("input:not([type=file]),textarea,select").forEach(x=>x.type==="checkbox"?x.checked=false:x.value="");document.getElementById("date").value=new Date().toISOString().slice(0,10);document.getElementById("inspector").value="ELETRICISTA LIMA";document.getElementById("preview").innerHTML="";}}
+</script></body></html>
